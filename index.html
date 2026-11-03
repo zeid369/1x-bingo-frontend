@@ -1241,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => { applySoundIcon(); loadCall
     adsgramCap:  4,           // first N ads → GigaPub, rest → Monetag
   };
 
-  const STORAGE_KEY = 'adrs_v4';   // v4 — dual network
+  const STORAGE_KEY = 'adrs_v5';   // v5 — GigaPub replaces Adsgram, clean slate
   const API_BASE    = 'https://onex-bingo-backend.onrender.com';
 
   // ── DOM refs ──────────────────────────────────────────
@@ -1375,7 +1375,9 @@ document.addEventListener('DOMContentLoaded', () => { applySoundIcon(); loadCall
   // Remaining ads → Monetag
   // Adjustable live via /setadbonus adsgram <n> or /setadbonus monetag <n>
   function whichNetwork() {
-    return adState.dayCount < CFG.adsgramCap ? 'gigapub' : 'monetag';
+    const net = adState.dayCount < CFG.adsgramCap ? 'gigapub' : 'monetag';
+    console.log(`[AdRotation] dayCount=${adState.dayCount} adsgramCap=${CFG.adsgramCap} → ${net}`);
+    return net;
   }
 
   // ── GigaPub ad runner ─────────────────────────────────
